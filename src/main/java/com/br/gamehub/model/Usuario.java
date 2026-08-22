@@ -3,7 +3,9 @@ package com.br.gamehub.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,6 +19,9 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+@JsonPropertyOrder({ "id", "nome", "usuario", "senha", "foto", "scores" })
+
+
 @Entity
 @Table(name = "tb_usuarios")
 public class Usuario {
@@ -29,6 +34,7 @@ public class Usuario {
 	@Column(length = 255)
 	private String nome;
 
+	@Schema(example = "email@email.com.br")
 	@NotBlank(message = "O atributo usuário é obrigatório!")
 	@Email(message = "O atributo usuário deve ser um email válido!")
 	@Column(length = 255)
@@ -45,6 +51,7 @@ public class Usuario {
 
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "usuario", cascade = CascadeType.REMOVE)
 	@JsonIgnoreProperties(value = "usuario", allowSetters = true)
+	@Schema(hidden = true)
 	private List<Score> scores;
 
 	
